@@ -12,7 +12,7 @@ index.html            every page lives here (14 sections, hash-routed)
 robots.txt            crawler rules + sitemap pointer
 sitemap.xml           indexable URLs
 site.webmanifest      app icon / name metadata
-CNAME                 custom domain for GitHub Pages (bethways.com)
+netlify.toml          Netlify publish settings, security headers, cache rules
 assets/
   css/styles.css      all styling, design tokens at the top
   js/main.js          theme, mobile menu, hash router, scroll reveal
@@ -44,40 +44,50 @@ Everything is in `index.html`. Pages are `<section class="page" id="…">` block
 
 ## Deploying
 
-The site is entirely static, so any host works. It is set up for **GitHub Pages** with the domain **bethways.com**.
+The site is entirely static, so any host works. It is configured for **Netlify** with the domain **bethways.com**.
+
+### Why Netlify rather than GitHub Pages
+
+GitHub's terms do not permit Pages to host "your online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial transactions". This site fronts three ventures, so Pages is a future problem. Netlify has no such restriction, gives a preview URL per commit, and supports custom headers — which Pages cannot do at all.
 
 ### 1. Push the repo
 
+Already done: `origin` points at `https://github.com/BethWays00/bethways-site.git`, branch `main`.
+
 ```powershell
-git remote add origin https://github.com/BethWays00/bethways-site.git
-git push -u origin main
+git push
 ```
 
-Create the `bethways-site` repository on GitHub first (public, and do **not** let it add a README or `.gitignore` — this repo already has both).
+### 2. Connect Netlify
 
-### 2. Turn on Pages
+*Add new site* → *Import an existing project* → GitHub → `bethways-site`.
 
-Repository → **Settings** → **Pages** → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)` → Save.
+`netlify.toml` already declares the settings, so the UI values are read from it:
 
-The site goes live at `https://bethways00.github.io/bethways-site/` within a minute or two.
+- Build command: **empty**
+- Publish directory: **`.`**
 
-### 3. Point bethways.com at it
+The first deploy produces a `https://<name>.netlify.app` URL you can check immediately.
 
-The `CNAME` file in the repo root already declares the domain. At your registrar, add:
+### 3. Attach bethways.com
 
-| Type | Name | Value |
-|---|---|---|
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| CNAME | `www` | `bethways00.github.io` |
+Netlify → **Domain management** → *Add a domain* → `bethways.com`. It will tell you which DNS records to create; for an apex domain via Netlify DNS that means changing nameservers at your registrar. TLS is provisioned automatically once DNS resolves.
 
-Then in Settings → Pages, tick **Enforce HTTPS** once the certificate is issued (can take up to an hour after DNS propagates).
+### Fallback: GitHub Pages
+
+If you ever need it, the repo works there too — but you must add a `CNAME` file containing `bethways.com` first, or Pages will serve the `github.io` URL and ignore the custom domain. Delete `netlify.toml` in that case; it is inert on Pages.
 
 ### Notes on the URLs
 
 Absolute URLs are baked in for `bethways.com`: the canonical link, `og:url`, `og:image`, `twitter:image`, the JSON-LD `url`/`image`, `robots.txt` and `sitemap.xml`. All live in `index.html`, `robots.txt` and `sitemap.xml` — search for `bethways.com` if the domain ever changes.
+
+Until the domain is live, the `netlify.app` URL will serve the site correctly but link previews (WhatsApp, LinkedIn, X) will point at an image on `bethways.com` and show blank. Do not share the link publicly before the domain is attached.
+
+### Security headers
+
+`netlify.toml` sets `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and `X-Frame-Options`, plus cache rules (long for `/assets/*`, none for HTML).
+
+The CSP allows `'unsafe-inline'` for scripts and styles because the theme bootstrap is inline in `index.html` and `404.html`. If you ever move it to an external file, tighten that to a hash and remove `'unsafe-inline'`. The only permitted external origin is Google Fonts.
 
 ## Known constraints
 
