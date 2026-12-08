@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  This site is a single document with hash-routed views (#about, #cv, #credentials…).
+  Search engines treat fragments as the same page, so there is exactly one indexable
+  URL. If the sections are ever split into real .html files, add them here.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://bethways.com/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

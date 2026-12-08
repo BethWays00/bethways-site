@@ -12,6 +12,7 @@ index.html            every page lives here (14 sections, hash-routed)
 robots.txt            crawler rules + sitemap pointer
 sitemap.xml           indexable URLs
 site.webmanifest      app icon / name metadata
+CNAME                 custom domain for GitHub Pages (bethways.com)
 assets/
   css/styles.css      all styling, design tokens at the top
   js/main.js          theme, mobile menu, hash router, scroll reveal
@@ -43,12 +44,40 @@ Everything is in `index.html`. Pages are `<section class="page" id="…">` block
 
 ## Deploying
 
-The site is entirely static, so any host works. Two that cost nothing:
+The site is entirely static, so any host works. It is set up for **GitHub Pages** with the domain **bethways.com**.
 
-- **GitHub Pages** — push this repo, then Settings → Pages → deploy from branch `main`, root folder.
-- **Cloudflare Pages** — connect the repo, leave the build command empty, set the output directory to `/`.
+### 1. Push the repo
 
-After the first deploy, two values in `index.html` need the real domain: the `og:image` / `twitter:image` URLs must become absolute (social networks do not resolve relative paths), and a `<link rel="canonical">` should be added to the head.
+```powershell
+git remote add origin https://github.com/BethWays00/bethways-site.git
+git push -u origin main
+```
+
+Create the `bethways-site` repository on GitHub first (public, and do **not** let it add a README or `.gitignore` — this repo already has both).
+
+### 2. Turn on Pages
+
+Repository → **Settings** → **Pages** → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)` → Save.
+
+The site goes live at `https://bethways00.github.io/bethways-site/` within a minute or two.
+
+### 3. Point bethways.com at it
+
+The `CNAME` file in the repo root already declares the domain. At your registrar, add:
+
+| Type | Name | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `bethways00.github.io` |
+
+Then in Settings → Pages, tick **Enforce HTTPS** once the certificate is issued (can take up to an hour after DNS propagates).
+
+### Notes on the URLs
+
+Absolute URLs are baked in for `bethways.com`: the canonical link, `og:url`, `og:image`, `twitter:image`, the JSON-LD `url`/`image`, `robots.txt` and `sitemap.xml`. All live in `index.html`, `robots.txt` and `sitemap.xml` — search for `bethways.com` if the domain ever changes.
 
 ## Known constraints
 
