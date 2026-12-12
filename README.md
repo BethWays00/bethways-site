@@ -1,6 +1,8 @@
 # bethways-site
 
-The personal website of Elizabeth Ojoye Ayomide — research, applied AI, academic writing, and the BethWays venture family (BIBLIOS, ENKAI, Thoth Academia).
+The personal website and Bethways venture hub of **Elizabeth Ojoye Ayomide**, also known as **Beth**: founder of Bethways, and its three live arms (BIBLIOS, ENKAI, Thoth Academia).
+
+**Live site: https://bethways.netlify.app**
 
 Static site. No build step, no framework, no dependencies to install. Open `index.html` and it works.
 
@@ -44,7 +46,7 @@ Everything is in `index.html`. Pages are `<section class="page" id="…">` block
 
 ## Deploying
 
-The site is entirely static, so any host works. It is configured for **Netlify** with the domain **bethways.com**.
+The site is entirely static, so any host works. It is deployed on **Netlify** and currently served from **https://bethways.netlify.app**.
 
 ### Why Netlify rather than GitHub Pages
 
@@ -69,7 +71,7 @@ git push
 
 The first deploy produces a `https://<name>.netlify.app` URL you can check immediately.
 
-### 3. Attach bethways.com
+### 3. Attach bethways.com (optional)
 
 Netlify → **Domain management** → *Add a domain* → `bethways.com`. It will tell you which DNS records to create; for an apex domain via Netlify DNS that means changing nameservers at your registrar. TLS is provisioned automatically once DNS resolves.
 
@@ -79,9 +81,11 @@ If you ever need it, the repo works there too — but you must add a `CNAME` fil
 
 ### Notes on the URLs
 
-Absolute URLs are baked in for `bethways.com`: the canonical link, `og:url`, `og:image`, `twitter:image`, the JSON-LD `url`/`image`, `robots.txt` and `sitemap.xml`. All live in `index.html`, `robots.txt` and `sitemap.xml` — search for `bethways.com` if the domain ever changes.
+Absolute URLs are baked in for `bethways.netlify.app`: the canonical link, `og:url`, `og:image`, `twitter:image`, the JSON-LD `url`/`image`, `robots.txt` and `sitemap.xml`. All live in `index.html`, `robots.txt` and `sitemap.xml`, so search for `bethways.netlify.app` if the host ever changes.
 
-Until the domain is live, the `netlify.app` URL will serve the site correctly but link previews (WhatsApp, LinkedIn, X) will point at an image on `bethways.com` and show blank. Do not share the link publicly before the domain is attached.
+These were previously pointed at `bethways.com`, a domain that is not attached yet, which meant link previews on WhatsApp, LinkedIn and X rendered without an image. They now point at the live host so previews work today.
+
+If `bethways.com` is ever attached, update those same seven places back to the custom domain in one pass.
 
 ### Security headers
 

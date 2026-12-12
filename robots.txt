@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bethways.com/sitemap.xml
+Sitemap: https://bethways.netlify.app/sitemap.xml
